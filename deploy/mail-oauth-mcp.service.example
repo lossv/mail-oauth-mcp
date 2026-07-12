@@ -1,0 +1,23 @@
+[Unit]
+Description=Mail OAuth MCP Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mail-mcp
+Group=mail-mcp
+WorkingDirectory=/opt/mail-oauth-mcp
+EnvironmentFile=/etc/mail-oauth-mcp.env
+StateDirectory=mail-oauth-mcp
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 /opt/mail-oauth-mcp/oauth_mcp_server.py --host 127.0.0.1 --port 8000 --public-url https://mail-mcp.example.com --state-db /var/lib/mail-oauth-mcp/oauth_state.sqlite3
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
